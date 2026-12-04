@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dory Pollo - Sabor Crujiente Original</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --rojo: #d32f2f;
+  --rojo-osc: #960000;
+  --rojo-prof: #690000;
+  --amarillo: #ffc107;
+  --naranja: #ff6d00;
+  --oscuro: #212121;
+  --fondo: #f8f9fa;
+  --crema: #fff3e0;
+  --gris: #787878;
+  --verde: #2ea043;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-family: 'Poppins', 'Segoe UI', sans-serif; color: var(--oscuro); background: #fff; overflow-x: hidden; }
+h1, h2, h3 { font-family: 'Montserrat', 'Segoe UI', sans-serif; }
+button { font-family: inherit; cursor: pointer; border: 0; }
+.oculto { display: none !important; }
+
+#nieve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+.cabecera { position: sticky; top: 0; z-index: 50; background: var(--rojo); border-bottom: 4px solid var(--amarillo); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.cab-interior { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 22px; padding: 12px 22px; }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+.logo { position: relative; width: 52px; height: 52px; display: grid; place-items: center; font-size: 28px; background: var(--amarillo); border: 2px solid #fff; border-radius: 14px; }
+.gorro { position: absolute; top: -14px; right: -10px; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 26px solid #e53935; transform: rotate(18deg); }
+.gorro::after { content: ''; position: absolute; top: -8px; left: -5px; width: 10px; height: 10px; background: #fff; border-radius: 50%; }
+.gorro::before { content: ''; position: absolute; top: 22px; left: -17px; width: 34px; height: 7px; background: #fff; border-radius: 6px; }
+.marca-texto b { display: block; font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: .5px; line-height: 1; }
+.marca-texto b em { font-style: normal; color: var(--amarillo); }
+.marca-texto small { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: var(--amarillo); }
+.nav { display: flex; gap: 22px; margin-left: 18px; }
+.nav a { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--amarillo); }
+@media (max-width: 1440px) { .nav { display: none; } }
+.acciones { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.saludo { color: #fff; font-weight: 600; font-size: 14px; white-space: nowrap; }
+
+.btn { white-space: nowrap; padding: 10px 18px; border-radius: 4px; font-weight: 700; font-size: 14px; color: #fff; transition: filter .15s, transform .15s; }
+.btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.btn:disabled { background: #e1e1e1 !important; color: #999 !important; cursor: not-allowed; }
+.btn.grande { padding: 14px 26px; font-size: 16px; }
+.btn.ancho { width: 100%; }
+.btn.naranja { background: var(--naranja); }
+.btn.amarillo { background: var(--amarillo); color: var(--rojo-osc); }
+.btn.rojo { background: var(--rojo); }
+.btn.oscuro { background: var(--oscuro); }
+.btn.claro { background: #eee; color: var(--oscuro); }
+.btn.contorno { background: var(--rojo-osc); border: 2px solid #fff; }
+.carrito-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--amarillo); font-size: 22px; }
+.carrito-btn span { position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--rojo); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; }
+.carrito-btn.salto { animation: salto .4s; }
+@keyframes salto { 40% { transform: scale(1.25) rotate(-8deg); } }
+
+.luces { position: absolute; left: 0; right: 0; bottom: -22px; height: 24px; display: flex; justify-content: space-between; list-style: none; padding: 0 8px; pointer-events: none; z-index: 5; }
+.luces::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #1b5e20; }
+.luces li { position: relative; width: 11px; height: 17px; margin-top: 3px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--c); box-shadow: 0 0 10px 3px var(--c); animation: parpadeo 1.5s infinite alternate ease-in-out; }
+.luces li:nth-child(even) { margin-top: 8px; }
+.luces li::before { content: ''; position: absolute; top: -5px; left: 2px; width: 7px; height: 6px; background: #1b5e20; border-radius: 2px; }
+@keyframes parpadeo { from { opacity: .45; transform: scale(.9); } to { opacity: 1; transform: scale(1.05); } }
+
+.hero { background: linear-gradient(160deg, var(--rojo) 0%, var(--rojo-prof) 100%); color: #fff; padding: 70px 22px 80px; position: relative; overflow: hidden; }
+.hero-interior { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr .8fr; gap: 40px; align-items: center; }
+.pill { display: inline-block; background: var(--amarillo); color: var(--rojo-osc); font-weight: 700; font-size: 13px; padding: 7px 16px; border-radius: 20px; margin-bottom: 18px; }
+.hero h1 { font-weight: 900; font-size: clamp(38px, 6vw, 68px); line-height: 1.05; }
+.hero h1 span { color: var(--amarillo); }
+.hero p { font-size: 18px; max-width: 560px; margin: 22px 0 28px; color: #ffe4de; }
+.hero-botones { display: flex; gap: 14px; flex-wrap: wrap; }
+.receta { background: var(--oscuro); border: 5px solid var(--amarillo); border-radius: 28px; padding: 36px 28px; text-align: center; box-shadow: 0 0 60px rgba(255,160,0,.25); }
+.receta-emoji { font-size: 64px; margin-bottom: 8px; }
+.receta h3 { color: var(--amarillo); font-size: 26px; font-weight: 900; margin-bottom: 10px; }
+.receta p { font-size: 14px; color: #fff; }
+
+.seccion { padding: 80px 22px; background: #fff; }
+.seccion.gris { background: var(--fondo); }
+.centro { max-width: 1180px; margin: 0 auto; text-align: center; }
+.centro.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; text-align: left; align-items: center; }
+.chip { display: inline-block; background: var(--crema); color: var(--rojo); font-weight: 700; font-size: 12px; letter-spacing: 1px; padding: 6px 16px; border-radius: 20px; }
+.titulo { font-weight: 900; font-size: clamp(26px, 4vw, 40px); margin: 14px 0 10px; }
+.titulo.izq { text-align: left; }
+.titulo em { font-style: normal; color: var(--rojo); }
+.subtitulo { color: var(--gris); }
+.barra { width: 90px; height: 5px; background: var(--amarillo); border-radius: 3px; margin: 14px auto 34px; }
+.tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.tarjeta { background: var(--fondo); border: 1px solid #ebebeb; border-radius: 20px; padding: 28px 24px; }
+.icono { width: 62px; height: 62px; margin: 0 auto 14px; display: grid; place-items: center; background: var(--crema); border-radius: 14px; font-size: 28px; }
+.tarjeta h3 { font-size: 19px; margin-bottom: 8px; }
+.tarjeta p { color: var(--gris); font-size: 14px; }
+.texto { color: #464646; line-height: 1.7; margin: 14px 0 24px; }
+.datos { display: flex; gap: 34px; }
+.datos b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 26px; color: var(--naranja); }
+.datos small { font-weight: 700; font-size: 11px; color: var(--gris); letter-spacing: .5px; }
+.mv { display: grid; gap: 20px; }
+.mision, .vision { border-radius: 16px; padding: 22px 24px; border: 1px solid; }
+.mision { background: #fffbeb; border-color: var(--amarillo); }
+.vision { background: #fdf0f0; border-color: var(--rojo); }
+.mision h3, .vision h3 { font-size: 16px; margin-bottom: 8px; }
+.mision p, .vision p { font-size: 14px; color: #464646; line-height: 1.6; }
+
+.promo-banner { max-width: 760px; margin: 0 auto 30px; padding: 12px 20px; border-radius: 14px; background: var(--crema); color: var(--rojo-osc); font-weight: 600; font-size: 14px; }
+.promo-banner.activa { background: #e6f6ea; color: #1b6b32; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; text-align: left; }
+.tarjeta-producto { background: #fff; border: 1px solid #ececec; border-radius: 20px; padding: 10px 10px 16px; box-shadow: 0 6px 18px rgba(0,0,0,.06); transition: transform .2s, box-shadow .2s; }
+.tarjeta-producto:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,.12); }
+.tarjeta-producto .img { position: relative; height: 130px; border-radius: 14px; background: linear-gradient(180deg, var(--crema), #ffe6c4); display: grid; place-items: center; }
+.tarjeta-producto .emoji { font-size: 54px; }
+.etiqueta-agotado { position: absolute; top: 10px; right: 10px; background: var(--rojo); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 10px; }
+.tarjeta-producto h3 { font-size: 17px; margin: 14px 6px 6px; min-height: 46px; }
+.tarjeta-producto .fila { display: flex; justify-content: space-between; align-items: end; margin: 0 6px; }
+.tarjeta-producto small { display: block; font-size: 10px; font-weight: 700; color: var(--gris); }
+.tarjeta-producto strong { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 22px; color: var(--rojo); }
+.tarjeta-producto.agotado { opacity: .75; }
+
+.oscura { background: var(--oscuro); color: #fff; border-radius: 26px; padding: 40px; display: flex; justify-content: space-between; align-items: center; gap: 30px; text-align: left; flex-wrap: wrap; }
+.oscura small { color: var(--amarillo); font-weight: 700; letter-spacing: 1px; font-size: 12px; }
+.oscura h2 { font-size: 28px; margin: 8px 0 14px; }
+.oscura p { margin-bottom: 8px; }
+.contactos { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 600; }
+.contactos span:first-child { color: var(--amarillo); }
+.contactos .verde { color: #50d278; }
+
+.pie { background: var(--rojo); color: #fff; padding: 34px 22px; font-size: 13px; border-top: 4px solid var(--amarillo); }
+.pie-interior { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+
+.carrito { position: fixed; top: 0; right: 0; bottom: 0; width: 390px; max-width: 100%; background: #fff; z-index: 90; transform: translateX(105%); transition: transform .3s; display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,.25); }
+.carrito.abierto { transform: none; }
+.velo { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 80; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.velo.visible { opacity: 1; pointer-events: auto; }
+.carrito-cab { background: var(--rojo); color: #fff; padding: 22px; display: flex; justify-content: space-between; align-items: center; }
+.cerrar { background: transparent; color: inherit; font-size: 20px; width: 34px; height: 34px; border-radius: 50%; }
+.cerrar:hover { background: rgba(255,255,255,.2); }
+.carrito-lista { flex: 1; overflow-y: auto; padding: 14px; }
+.vacio { color: var(--gris); padding: 24px 10px; }
+.linea { border: 1px solid #ececec; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; position: relative; }
+.linea b { display: block; padding-right: 30px; font-size: 14px; }
+.linea small { color: var(--gris); }
+.linea .quitar { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: #eee; font-size: 12px; }
+.linea .cant { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.linea .cant div { display: flex; align-items: center; gap: 8px; }
+.linea .cant button { width: 30px; height: 28px; border-radius: 6px; background: var(--amarillo); color: var(--rojo-osc); font-weight: 900; }
+.linea .cant strong { color: var(--rojo); }
+.carrito-pie { background: var(--fondo); padding: 20px; display: grid; gap: 12px; }
+.total-fila { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.total-fila b { font-family: 'Montserrat', sans-serif; font-size: 22px; color: var(--rojo); }
+.fila-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.overlay { position: fixed; inset: 0; z-index: 100; background: rgba(15,0,0,.55); display: grid; place-items: center; padding: 18px; animation: aparece .2s; }
+@keyframes aparece { from { opacity: 0; } }
+.modal { background: #fff; border-radius: 22px; width: 100%; max-width: 520px; max-height: 92vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.modal.ancho { max-width: 1100px; }
+.modal-cab { background: linear-gradient(120deg, var(--rojo), var(--rojo-prof)); color: #fff; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+.modal-cab h2 { font-size: 22px; font-weight: 900; }
+.modal-cuerpo { padding: 22px 24px 26px; overflow-y: auto; }
+.sub { color: var(--gris); font-size: 13px; margin-bottom: 14px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.tab { flex: 1; padding: 10px; border-radius: 10px; background: #eee; font-weight: 700; color: var(--oscuro); }
+.tab.activa { background: var(--naranja); color: #fff; }
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .5px; color: var(--gris); text-transform: uppercase; }
+input, select { font-family: inherit; font-size: 15px; padding: 11px 12px; border: 1px solid #c9c9c9; border-radius: 8px; width: 100%; }
+input:focus, select:focus { outline: 2px solid var(--amarillo); border-color: var(--amarillo); }
+.msg { margin-top: 12px; color: var(--rojo); font-weight: 600; font-size: 14px; min-height: 20px; }
+.resumen { background: var(--crema); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; font-size: 14px; max-height: 130px; overflow-y: auto; }
+.resumen div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.metodos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.metodo { padding: 12px; border-radius: 10px; background: #eee; font-weight: 700; font-size: 15px; }
+.metodo.activo { background: var(--naranja); color: #fff; }
+.panel-metodo { display: flex; gap: 18px; align-items: center; min-height: 170px; margin-bottom: 8px; }
+.panel-metodo.form { display: grid; align-content: start; }
+.panel-metodo canvas { border: 1px solid #ddd; border-radius: 10px; padding: 4px; background: #fff; flex: none; }
+.panel-metodo p { font-size: 14px; }
+.panel-metodo small { color: var(--gris); }
+.fila2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.promo { font-size: 13px; color: var(--gris); margin: 6px 0 10px; }
+.promo.aplicada { color: #1b6b32; font-weight: 600; }
+.total-linea { display: flex; justify-content: space-between; color: var(--gris); font-size: 13px; }
+.total { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 34px; color: var(--rojo); margin: 2px 0 14px; }
+.tiempo { background: var(--crema); border-radius: 16px; padding: 20px; text-align: center; margin: 6px 0 16px; }
+.tiempo small { font-weight: 700; color: var(--gris); letter-spacing: 1px; font-size: 11px; }
+.tiempo b { display: block; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 32px; color: var(--rojo); margin: 4px 0; }
+.dos-botones { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: var(--rojo); color: #fff; text-align: left; padding: 11px 12px; font-size: 13px; }
+td { padding: 10px 12px; border-bottom: 1px solid #ececec; }
+tr.sel td { outline: 2px solid var(--amarillo); outline-offset: -2px; }
+.est-Pendiente td { background: #fff3e0; }
+.est-En-preparación td { background: #ffecb3; }
+.est-Listo td { background: #dcf5e1; }
+.est-Entregado td { background: #ebebeb; }
+.tabla-caja { overflow-x: auto; border: 1px solid #ececec; border-radius: 12px; }
+.pre { background: #fffdf8; border: 1px dashed #bbb; border-radius: 12px; padding: 16px; font-family: Consolas, 'Courier New', monospace; font-size: 13px; white-space: pre-wrap; max-height: 52vh; overflow-y: auto; }
+
+.panel-personal { display: grid; grid-template-columns: 1fr 340px; gap: 20px; }
+.lateral { background: var(--fondo); border-radius: 16px; padding: 18px; display: grid; gap: 12px; align-content: start; }
+.lateral h3 { font-size: 17px; }
+.lateral .det { background: #fff; border-radius: 10px; padding: 10px 12px; font-size: 13px; white-space: pre-line; min-height: 70px; }
+.tiempos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tiempos .btn { padding: 9px 4px; font-size: 13px; }
+.bloqueo { color: var(--rojo); font-weight: 700; font-size: 13px; }
+.filtro { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; }
+.filtro select { max-width: 220px; }
+.admin-tabla input[type="text"], .admin-tabla input[type="number"] { padding: 7px 9px; }
+.admin-tabla input[type="checkbox"] { width: 18px; height: 18px; }
+
+.decoracion { position: fixed; bottom: 0; z-index: 55; pointer-events: none; display: flex; align-items: end; }
+.izq-abajo { left: 8px; }
+.der-abajo { right: 120px; }
+.arbol { font-size: 68px; }
+.regalo { font-size: 32px; margin-left: -6px; }
+.muneco { font-size: 58px; }
+.colgante { position: fixed; top: 96px; z-index: 55; pointer-events: none; font-size: 26px; transform-origin: top center; animation: columpio 3s infinite ease-in-out; }
+.colgante.c1 { left: 18px; }
+.colgante.c2 { right: 18px; animation-delay: .8s; }
+@keyframes columpio { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+.controles { position: fixed; right: 16px; bottom: 16px; z-index: 70; display: flex; gap: 10px; }
+.redondo { width: 48px; height: 48px; border-radius: 50%; background: var(--amarillo); font-size: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.conexion { position: fixed; left: 86px; bottom: 14px; z-index: 70; background: rgba(255,255,255,.92); border-radius: 14px; padding: 5px 12px; font-size: 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.conexion.ok { color: #1b6b32; }
+.conexion.local { color: #a85a00; }
+.toasts { position: fixed; top: 100px; right: 18px; z-index: 120; display: grid; gap: 10px; }
+.toast { background: var(--oscuro); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; max-width: 340px; box-shadow: 0 8px 24px rgba(0,0,0,.35); animation: entra .3s; }
+.toast.ok { background: #1b6b32; }
+.toast.error { background: var(--rojo-osc); }
+@keyframes entra { from { transform: translateX(40px); opacity: 0; } }
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .hero-interior, .centro.dos, .panel-personal { grid-template-columns: 1fr; }
+  .cab-interior { flex-wrap: wrap; }
+  .acciones { flex-wrap: wrap; }
+}
+
+</style>
+</head>
+<body>
+  <canvas id="nieve"></canvas>
+
+  <header class="cabecera" id="inicio">
+    <div class="cab-interior">
+      <a class="marca" href="#inicio">
+        <span class="logo"><span class="gorro"></span>🐔</span>
+        <span class="marca-texto"><b>DORY<em>POLLO</em></b><small>SABOR CRUJIENTE ORIGINAL</small></span>
+      </a>
+      <nav class="nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#menu">Menú</a>
+        <a href="#visitanos">Sucursal</a>
+      </nav>
+      <div class="acciones">
+        <span class="saludo" id="saludo"></span>
+        <button class="btn amarillo" id="h-ver-menu">🍴 Ver Menú</button>
+        <button class="btn oscuro oculto" id="h-pedidos">Mis pedidos</button>
+        <button class="btn contorno" id="h-ingresar">Ingresar</button>
+        <button class="btn oscuro" id="h-personal">Personal</button>
+        <button class="carrito-btn" id="h-carrito" title="Tu pedido">🛒<span id="contador">0</span></button>
+      </div>
+    </div>
+    <ul class="luces" id="luces"></ul>
+  </header>
+
+  <section class="hero">
+    <div class="hero-interior">
+      <div class="hero-texto">
+        <span class="pill" id="pill">🔥 ¡FELIZ NAVIDAD EN DORY POLLO!</span>
+        <h1>EL SABOR MÁS<br><span>CRUJIENTE Y<br>DORADO</span></h1>
+        <p>Pide en línea tu pollo fresco de granja, empanizado secreto y las papas fritas más crocantes. ¡Una tradición hecha para compartir esta Navidad!</p>
+        <div class="hero-botones">
+          <button class="btn amarillo grande" id="hero-menu">🍴 ¡CONOCE NUESTRO MENÚ!</button>
+          <button class="btn contorno grande" id="hero-conocenos">Conócenos</button>
+        </div>
+      </div>
+      <div class="receta">
+        <div class="receta-emoji">🍗🔥</div>
+        <h3>RECETA ORIGINAL</h3>
+        <p>100% Pollo fresco boliviano sazonado a la perfección.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="centro">
+      <span class="chip">NUESTRA ESENCIA</span>
+      <h2 class="titulo">¿POR QUÉ ELEGIR DORY POLLO?</h2>
+      <div class="barra"></div>
+      <div class="tres">
+        <article class="tarjeta"><div class="icono">🍗</div><h3>Ingredientes Frescos</h3><p>Seleccionamos los mejores insumos locales diariamente para garantizar el sazón tradicional.</p></article>
+        <article class="tarjeta"><div class="icono">⚡</div><h3>Atención Rápida</h3><p>Servicio ágil tanto en salón como en pedidos en línea con nuestro sistema automatizado.</p></article>
+        <article class="tarjeta"><div class="icono">❤️</div><h3>Para toda la Familia</h3><p>Combos diseñados para compartir los mejores momentos en la mesa.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion gris" id="nosotros">
+    <div class="centro dos">
+      <div>
+        <span class="chip">NUESTRA HISTORIA &amp; TRADICIÓN</span>
+        <h2 class="titulo izq">PASIÓN POR EL <em>BUEN POLLO</em> EN COCHABAMBA</h2>
+        <p class="texto">Restaurante Dory Pollo nació con el sueño de llevar a la mesa de las familias cochabambinas un pollo broaster y spiedo con un toque artesanal inconfundible. Combinamos nuestra receta secreta de especias seleccionadas con procesos de cocción modernos que garantizan una textura súper crujiente por fuera y jugosa por dentro.</p>
+        <div class="datos">
+          <div><b>100%</b><small>POLLO FRESCO</small></div>
+          <div><b>+15</b><small>ESPECIAS SECRETAS</small></div>
+          <div><b>30-45 min</b><small>TIEMPO ESTIMADO</small></div>
+        </div>
+      </div>
+      <div class="mv">
+        <article class="mision"><h3>NUESTRA MISIÓN</h3><p>Ofrecer comidas rápidas de alta calidad con el auténtico sabor crujiente de Dory Pollo, brindando un servicio ágil, cordial y apoyado en tecnología moderna para superar las expectativas de cada cliente en salón y en línea.</p></article>
+        <article class="vision"><h3>NUESTRA VISIÓN</h3><p>Consolidarnos como la cadena de restaurantes de pollo preferida en Bolivia, reconocidos por nuestra innovación constante en atención al cliente, excelencia culinaria y calidez familiar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="menu">
+    <div class="centro">
+      <span class="chip">HAZ TU PEDIDO ONLINE</span>
+      <h2 class="titulo">NUESTRAS ESPECIALIDADES</h2>
+      <p class="subtitulo">Haz clic en "Agregar" para armar tu pedido. Pagas en línea y lo recoges cuando esté listo.</p>
+      <div class="barra"></div>
+      <div class="promo-banner" id="promo-banner"></div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <section class="seccion" id="visitanos">
+    <div class="centro">
+      <div class="oscura">
+        <div>
+          <small>VISÍTANOS O HAZ TU PEDIDO EN LÍNEA</small>
+          <h2>Atendemos todos los días de la semana</h2>
+          <p>🕒 Lunes a Domingo: 11:30 AM – 10:30 PM &nbsp;|&nbsp; 📍 Av. Heroínas y Calle España, Cochabamba</p>
+          <p class="contactos"><span>📞 Central Fija: (4) 452-8900</span><span class="verde">Pedidos WhatsApp: +591 774-89210</span></p>
+        </div>
+        <button class="btn amarillo grande" id="v-menu">🍴 Explorar el Menú</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="pie-interior">
+      <span>© 2026 Restaurante Dory Pollo - Sistema de Gestión de Pedidos y Pagos.</span>
+      <span>Proyecto Taller de Programación - EMI</span>
+    </div>
+  </footer>
+
+  <aside class="carrito" id="carrito">
+    <div class="carrito-cab"><h3>🛒 Tu Pedido</h3><button class="cerrar" id="carrito-cerrar" aria-label="Cerrar">✕</button></div>
+    <div class="carrito-lista" id="carrito-lista"></div>
+    <div class="carrito-pie">
+      <div class="total-fila"><span>Total a pagar:</span><b id="carrito-total">0.00 Bs</b></div>
+      <div class="fila-botones">
+        <button class="btn oscuro" id="c-deshacer">↶ Deshacer</button>
+        <button class="btn oscuro" id="c-vaciar">🗑 Vaciar</button>
+      </div>
+      <button class="btn rojo grande ancho" id="c-confirmar">Confirmar Pedido</button>
+    </div>
+  </aside>
+  <div class="velo" id="velo"></div>
+
+  <div class="decoracion izq-abajo"><span class="arbol">🎄</span><span class="regalo">🎁</span></div>
+  <div class="decoracion der-abajo"><span class="muneco">⛄</span></div>
+  <div class="colgante c1">🔔</div>
+  <div class="colgante c2">⭐</div>
+
+  <div class="controles">
+    <button class="redondo" id="btn-nieve" title="Quitar nieve">❄️</button>
+    <button class="redondo" id="btn-musica" title="Música navideña">🔇</button>
+  </div>
+
+  <div class="conexion" id="conexion"></div>
+  <div class="toasts" id="toasts"></div>
+
+  <script>
+const Reglas = {
+  dias: ['los domingos', 'los lunes', 'los martes', 'los miércoles', 'los jueves', 'los viernes', 'los sábados'],
+  descuento(subtotal, promo, fecha) {
+    if (!promo || !promo.activa) return 0;
+    if (Number(promo.dia) >= 0 && fecha.getDay() !== Number(promo.dia)) return 0;
+    if (subtotal < Number(promo.minimo)) return 0;
+    return Math.min(Number(promo.descuento), subtotal);
+  },
+  describir(promo) {
+    if (!promo || !promo.activa) return 'No hay promoción activa.';
+    const cuando = Number(promo.dia) < 0 ? 'todos los días' : this.dias[Number(promo.dia)];
+    return 'Promoción ' + cuando + ': ' + Number(promo.descuento).toFixed(2) + ' Bs de descuento en compras desde ' + Number(promo.minimo).toFixed(2) + ' Bs.';
+  }
+};
+
+const Estados = {
+  lista: ['Pendiente', 'En preparación', 'Listo', 'Entregado'],
+  bloqueado(p) { return p.estado === 'Entregado'; },
+  comprobante(p) { return p.estado === 'Listo' || p.estado === 'Entregado'; }
+};
+
+const Datos = (() => {
+  let modo = 'local';
+  const CLAVE = 'dorypollo_web_v1';
+
+  const base = () => ({
+    productos: [
+      { id: 1, nombre: 'Combo Personal Dory', precio: 25, disponible: true },
+      { id: 2, nombre: 'Balde Familiar Dory', precio: 75, disponible: true },
+      { id: 3, nombre: 'Piernitas Crujientes (6ud)', precio: 32, disponible: true },
+      { id: 4, nombre: 'Combo Fiesta Dory', precio: 45, disponible: true },
+      { id: 5, nombre: 'Combo Mega Especial', precio: 75, disponible: true },
+      { id: 6, nombre: 'Papas Fritas XL', precio: 15, disponible: true },
+      { id: 7, nombre: 'Gaseosa 500ml', precio: 8, disponible: true },
+      { id: 8, nombre: 'Ensalada Fresca', precio: 12, disponible: false }
+    ],
+    clientes: [{ id: 1, nombre: 'Carlos', apellido: 'Mamani', telefono: 77489210, nit: 1234567 }],
+    empleados: [
+      { id: 1, nombre: 'Maria', apellido: 'Quispe', rol: 'Mesero' },
+      { id: 2, nombre: 'Luis', apellido: 'Rojas', rol: 'Cocinero' },
+      { id: 3, nombre: 'Ana', apellido: 'Vargas', rol: 'Admin' }
+    ],
+    pedidos: [],
+    promo: { activa: true, dia: 4, minimo: 50, descuento: 5 },
+    sig: { cliente: 2, producto: 9, pedido: 1001 }
+  });
+
+  let local = null;
+
+  function cargarLocal() {
+    try {
+      const texto = localStorage.getItem(CLAVE);
+      if (texto) return JSON.parse(texto);
+    } catch (e) {
+    }
+    return base();
+  }
+
+  function guardarLocal() {
+    try {
+      localStorage.setItem(CLAVE, JSON.stringify(local));
+    } catch (e) {
+    }
+  }
+
+  function fallo(mensaje, estado) {
+    const e = new Error(mensaje);
+    e.estado = estado || 400;
+    return e;
+  }
+
+  function redondear(n) {
+    return Math.round(n * 100) / 100;
+  }
+
+  function vista(p) {
+    const hora = new Date(new Date(p.fecha).getTime() + p.minutos * 60000).toISOString();
+    return Object.assign({}, p, { horaEstimada: hora });
+  }
+
+  const sinConexion = {
+    async productos() { return local.productos.map(p => Object.assign({}, p)); },
+    async promo() { return Object.assign({}, local.promo); },
+    async loginCliente(nit) {
+      const c = local.clientes.find(x => x.nit === Number(nit));
+      return c ? Object.assign({}, c) : null;
+    },
+    async registrarCliente(c) {
+      if (local.clientes.some(x => x.nit === Number(c.nit))) throw fallo('Ese NIT ya está registrado. Ingresa con él.', 409);
+      const nuevo = { id: local.sig.cliente++, nombre: c.nombre.trim(), apellido: c.apellido.trim(), telefono: Number(c.telefono), nit: Number(c.nit) };
+      local.clientes.push(nuevo);
+      guardarLocal();
+      return Object.assign({}, nuevo);
+    },
+    async crearPedido(r) {
+      if (!r.items || !r.items.length) throw fallo('El pedido no tiene productos.');
+      const cliente = local.clientes.find(c => c.id === r.idCliente);
+      if (!cliente) throw fallo('El cliente ya no existe.');
+      let subtotal = 0;
+      const items = r.items.map(it => {
+        const p = local.productos.find(x => x.id === it.idProducto);
+        if (!p || !p.disponible) throw fallo('Un producto del pedido ya no está disponible.');
+        subtotal += p.precio * it.cantidad;
+        return { nombre: p.nombre, cantidad: it.cantidad, precio: p.precio };
+      });
+      subtotal = redondear(subtotal);
+      const descuento = redondear(Reglas.descuento(subtotal, local.promo, new Date()));
+      const propina = Math.max(0, Number(r.propina) || 0);
+      const pedido = {
+        id: local.sig.pedido++,
+        fecha: new Date().toISOString(),
+        estado: 'Pendiente',
+        minutos: 45,
+        cliente: { id: cliente.id, nombre: cliente.nombre, apellido: cliente.apellido, nit: cliente.nit },
+        items,
+        pago: { metodo: r.metodo === 'Tarjeta' ? 'Tarjeta' : 'QR', monto: subtotal, descuento, propina, total: redondear(subtotal - descuento + propina) }
+      };
+      local.pedidos.push(pedido);
+      guardarLocal();
+      return vista(pedido);
+    },
+    async pedidosCliente(id) {
+      return local.pedidos.filter(p => p.cliente.id === id).sort((a, b) => b.id - a.id).map(vista);
+    },
+    async loginEmpleado(nombre, apellido) {
+      const n = nombre.trim().toLowerCase();
+      const a = apellido.trim().toLowerCase();
+      const e = local.empleados.find(x => x.nombre.toLowerCase() === n && x.apellido.toLowerCase() === a);
+      return e ? Object.assign({}, e) : null;
+    },
+    async pedidos() {
+      return local.pedidos.slice().sort((a, b) => b.id - a.id).map(vista);
+    },
+    async cambiarEstado(id, estado) {
+      const p = local.pedidos.find(x => x.id === id);
+      if (!p) throw fallo('El pedido ya no existe.', 404);
+      if (Estados.bloqueado(p)) throw fallo('El pedido ya fue entregado y no se puede modificar.', 409);
+      if (!Estados.lista.includes(estado)) throw fallo('Estado no válido.');
+      p.estado = estado;
+      guardarLocal();
+      return { ok: true };
+    },
+    async cambiarTiempo(id, minutos) {
+      const p = local.pedidos.find(x => x.id === id);
+      if (!p) throw fallo('El pedido ya no existe.', 404);
+      if (Estados.bloqueado(p)) throw fallo('El pedido ya fue entregado y no se puede modificar.', 409);
+      const transcurridos = Math.max(0, Math.floor((Date.now() - new Date(p.fecha).getTime()) / 60000));
+      p.minutos = transcurridos + Math.max(0, Number(minutos));
+      guardarLocal();
+      return { ok: true };
+    },
+    async guardarProducto(p) {
+      const nombre = String(p.nombre || '').trim();
+      const precio = Number(p.precio);
+      if (!nombre || !(precio > 0)) throw fallo('Escribe un nombre y un precio mayor a 0.');
+      if (p.id) {
+        const x = local.productos.find(y => y.id === p.id);
+        if (!x) throw fallo('El producto ya no existe.', 404);
+        x.nombre = nombre;
+        x.precio = precio;
+        x.disponible = !!p.disponible;
+      } else {
+        local.productos.push({ id: local.sig.producto++, nombre, precio, disponible: !!p.disponible });
+      }
+      guardarLocal();
+      return { ok: true };
+    },
+    async guardarPromo(p) {
+      local.promo = { activa: !!p.activa, dia: Number(p.dia), minimo: Number(p.minimo), descuento: Number(p.descuento) };
+      guardarLocal();
+      return { ok: true };
+    }
+  };
+
+  const api = () => sinConexion;
+
+  return {
+    async iniciar() {
+      local = cargarLocal();
+      modo = 'local';
+      return modo;
+    },
+    modo: () => modo,
+    productos: () => api().productos(),
+    promo: () => api().promo(),
+    loginCliente: nit => api().loginCliente(nit),
+    registrarCliente: c => api().registrarCliente(c),
+    crearPedido: r => api().crearPedido(r),
+    pedidosCliente: id => api().pedidosCliente(id),
+    loginEmpleado: (n, a) => api().loginEmpleado(n, a),
+    pedidos: () => api().pedidos(),
+    cambiarEstado: (id, e) => api().cambiarEstado(id, e),
+    cambiarTiempo: (id, m) => api().cambiarTiempo(id, m),
+    guardarProducto: p => api().guardarProducto(p),
+    guardarPromo: p => api().guardarPromo(p)
+  };
+})();
+
+</script>
+  <script>
+const Navidad = (() => {
+  let lienzo, ctx, copos = [], nevando = true, ancho = 0, alto = 0;
+  let audio = null, salida = null, sonando = false, temporizador = null, primerToque = false;
+
+  const colores = ['#ff3b30', '#ffd60a', '#34c759', '#0a84ff', '#ff9f0a', '#bf5af2'];
+
+  const melodia = [
+    [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+    [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+    [74, 2], [74, 1], [71, 3],
+    [72, 2], [72, 1], [67, 3],
+    [69, 2], [69, 1], [72, 1.5], [71, 0.5], [69, 1],
+    [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+    [69, 2], [69, 1], [72, 1.5], [71, 0.5], [69, 1],
+    [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+    [74, 2], [74, 1], [77, 1.5], [74, 0.5], [71, 1],
+    [72, 6],
+    [76, 3], [72, 1.5], [67, 0.5], [64, 1],
+    [67, 1.5], [65, 0.5], [62, 1], [60, 3]
+  ];
+
+  function nuevoCopo(cualquierAltura) {
+    return {
+      x: Math.random() * ancho,
+      y: cualquierAltura ? Math.random() * alto : -10,
+      r: 1.2 + Math.random() * 3,
+      vel: 0.5 + Math.random() * 1.3,
+      fase: Math.random() * Math.PI * 2,
+      osc: 0.3 + Math.random() * 0.8
+    };
+  }
+
+  function ajustar() {
+    ancho = lienzo.width = window.innerWidth;
+    alto = lienzo.height = window.innerHeight;
+    const cantidad = Math.min(170, Math.floor(ancho / 8));
+    copos = Array.from({ length: cantidad }, () => nuevoCopo(true));
+    pintarLuces();
+  }
+
+  function dibujar() {
+    ctx.clearRect(0, 0, ancho, alto);
+    if (nevando) {
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.strokeStyle = 'rgba(140,170,215,0.7)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for (const c of copos) {
+        c.fase += 0.012;
+        c.y += c.vel;
+        c.x += Math.sin(c.fase) * c.osc;
+        if (c.y > alto + 6) {
+          c.y = -8;
+          c.x = Math.random() * ancho;
+        }
+        if (c.x > ancho + 6) c.x = -6;
+        if (c.x < -6) c.x = ancho + 6;
+        ctx.moveTo(c.x + c.r, c.y);
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.stroke();
+    }
+    requestAnimationFrame(dibujar);
+  }
+
+  function pintarLuces() {
+    const ul = document.getElementById('luces');
+    if (!ul) return;
+    const n = Math.ceil(window.innerWidth / 34);
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      html += '<li style="--c:' + colores[i % colores.length] + ';animation-delay:' + ((i % 7) * 0.25) + 's"></li>';
+    }
+    ul.innerHTML = html;
+  }
+
+  function frecuencia(nota) {
+    return 440 * Math.pow(2, (nota - 69) / 12);
+  }
+
+  function nota(midi, inicio, duracion) {
+    const f = frecuencia(midi);
+    const a = audio.createOscillator();
+    const b = audio.createOscillator();
+    const g = audio.createGain();
+    a.type = 'sine';
+    b.type = 'triangle';
+    a.frequency.value = f;
+    b.frequency.value = f * 2;
+    const gb = audio.createGain();
+    gb.gain.value = 0.25;
+    g.gain.setValueAtTime(0.0001, inicio);
+    g.gain.exponentialRampToValueAtTime(0.2, inicio + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, inicio + duracion * 2.2);
+    a.connect(g);
+    b.connect(gb);
+    gb.connect(g);
+    g.connect(salida);
+    a.start(inicio);
+    b.start(inicio);
+    a.stop(inicio + duracion * 2.4);
+    b.stop(inicio + duracion * 2.4);
+  }
+
+  function vuelta() {
+    if (!sonando) return;
+    let t = audio.currentTime + 0.15;
+    const unidad = 0.44;
+    for (const par of melodia) {
+      nota(par[0], t, par[1] * unidad);
+      t += par[1] * unidad;
+    }
+    const espera = (t - audio.currentTime + 3.5) * 1000;
+    temporizador = setTimeout(vuelta, espera);
+  }
+
+  function prepararAudio() {
+    if (audio) return;
+    const Contexto = window.AudioContext || window.webkitAudioContext;
+    if (!Contexto) return;
+    audio = new Contexto();
+    const maestro = audio.createGain();
+    maestro.gain.value = 0.32;
+    const eco = audio.createDelay();
+    eco.delayTime.value = 0.32;
+    const retro = audio.createGain();
+    retro.gain.value = 0.3;
+    const humedo = audio.createGain();
+    humedo.gain.value = 0.35;
+    maestro.connect(audio.destination);
+    maestro.connect(eco);
+    eco.connect(retro);
+    retro.connect(eco);
+    eco.connect(humedo);
+    humedo.connect(audio.destination);
+    salida = maestro;
+  }
+
+  function actualizarBotones() {
+    const m = document.getElementById('btn-musica');
+    const n = document.getElementById('btn-nieve');
+    if (m) {
+      m.textContent = sonando ? '🔊' : '🔇';
+      m.title = sonando ? 'Pausar música' : 'Música navideña';
+    }
+    if (n) {
+      n.style.opacity = nevando ? '1' : '0.5';
+      n.title = nevando ? 'Quitar nieve' : 'Poner nieve';
+    }
+  }
+
+  function encender() {
+    prepararAudio();
+    if (!audio) return;
+    if (audio.state === 'suspended') audio.resume();
+    sonando = true;
+    clearTimeout(temporizador);
+    vuelta();
+    actualizarBotones();
+  }
+
+  function apagar() {
+    sonando = false;
+    clearTimeout(temporizador);
+    if (audio) audio.suspend();
+    actualizarBotones();
+  }
+
+  return {
+    iniciar() {
+      lienzo = document.getElementById('nieve');
+      ctx = lienzo.getContext('2d');
+      ajustar();
+      window.addEventListener('resize', ajustar);
+      requestAnimationFrame(dibujar);
+
+      document.getElementById('btn-musica').addEventListener('click', () => {
+        primerToque = true;
+        if (sonando) apagar();
+        else encender();
+      });
+      document.getElementById('btn-nieve').addEventListener('click', () => {
+        nevando = !nevando;
+        actualizarBotones();
+      });
+      document.addEventListener('pointerdown', e => {
+        if (primerToque) return;
+        primerToque = true;
+        if (e.target.closest && e.target.closest('#btn-musica')) return;
+        encender();
+      });
+      actualizarBotones();
+    }
+  };
+})();
+
+</script>
+  <script>
+const App = {
+  productos: [],
+  promo: null,
+  carrito: [],
+  historial: [],
+  cliente: null,
+  empleado: null,
+  avisados: new Set(),
+  alCerrar: null
+};
+
+const $ = (selector, raiz) => (raiz || document).querySelector(selector);
+const $$ = (selector, raiz) => Array.from((raiz || document).querySelectorAll(selector));
+const bs = n => Number(n).toFixed(2) + ' Bs';
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+const hora = iso => new Date(iso).toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit', hour12: false });
+const fechaCorta = iso => new Date(iso).toLocaleString('es-BO', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+
+function emojiProducto(nombre) {
+  const n = String(nombre).toLowerCase();
+  if (/gaseosa|soda|bebida|refresco|jugo/.test(n)) return '🥤';
+  if (n.includes('hamburguesa')) return '🍔';
+  if (n.includes('ensalada')) return '🥗';
+  if (/helado|postre/.test(n)) return '🍨';
+  if (n.includes('combo') || n.includes('papa')) return '🍗🍟';
+  if (n.includes('balde') || n.includes('familiar')) return '🍗🔥';
+  return '🍗';
+}
+
+function toast(mensaje, tipo, duracion) {
+  const div = document.createElement('div');
+  div.className = 'toast ' + (tipo || '');
+  div.textContent = mensaje;
+  $('#toasts').appendChild(div);
+  setTimeout(() => div.remove(), duracion || 3500);
+}
+
+function soloDigitos(input) {
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '');
+  });
+}
+
+function abrirModal(titulo, cuerpo, clase) {
+  cerrarModal();
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = '<div class="modal ' + (clase || '') + '"><div class="modal-cab"><h2>' + titulo + '</h2><button class="cerrar" aria-label="Cerrar">✕</button></div><div class="modal-cuerpo">' + cuerpo + '</div></div>';
+  document.body.appendChild(ov);
+  $('.cerrar', ov).addEventListener('click', cerrarModal);
+  ov.addEventListener('mousedown', e => {
+    if (e.target === ov) cerrarModal();
+  });
+  return $('.modal', ov);
+}
+
+function cerrarModal() {
+  const ov = $('.overlay');
+  if (!ov) return;
+  ov.remove();
+  if (App.alCerrar) {
+    const f = App.alCerrar;
+    App.alCerrar = null;
+    f();
+  }
+}
+
+function mostrarConexion() {
+  const el = $('#conexion');
+  el.className = 'conexion local';
+  el.textContent = '🎄 Versión web de demostración';
+}
+
+async function cargarCatalogo() {
+  App.productos = await Datos.productos();
+  App.promo = await Datos.promo();
+  pintarMenu();
+  pintarPromo();
+}
+
+function pintarPromo() {
+  const el = $('#promo-banner');
+  const sub = subtotal();
+  const aplicada = Reglas.descuento(Math.max(sub, Number(App.promo.minimo)), App.promo, new Date()) > 0;
+  el.className = 'promo-banner' + (aplicada ? ' activa' : '');
+  el.textContent = '🎁 ' + Reglas.describir(App.promo);
+}
+
+function pintarMenu() {
+  $('#menu-grid').innerHTML = App.productos.map(p =>
+    '<article class="tarjeta-producto' + (p.disponible ? '' : ' agotado') + '">' +
+      '<div class="img">' + (p.disponible ? '' : '<span class="etiqueta-agotado">AGOTADO</span>') + '<span class="emoji">' + emojiProducto(p.nombre) + '</span></div>' +
+      '<h3>' + esc(p.nombre) + '</h3>' +
+      '<div class="fila"><div><small>PRECIO</small><strong>' + bs(p.precio) + '</strong></div>' +
+      '<button class="btn naranja" data-agregar="' + p.id + '"' + (p.disponible ? '' : ' disabled') + '>' + (p.disponible ? '+ Agregar' : 'Agotado') + '</button></div>' +
+    '</article>').join('');
+}
+
+function subtotal() {
+  return App.carrito.reduce((a, i) => a + i.precio * i.cantidad, 0);
+}
+
+function guardarHistorial() {
+  App.historial.push(JSON.stringify(App.carrito));
+  if (App.historial.length > 60) App.historial.shift();
+}
+
+function agregar(id) {
+  const p = App.productos.find(x => x.id === id);
+  if (!p || !p.disponible) return;
+  guardarHistorial();
+  const item = App.carrito.find(x => x.id === id);
+  if (item) item.cantidad++;
+  else App.carrito.push({ id: p.id, nombre: p.nombre, precio: Number(p.precio), cantidad: 1 });
+  pintarCarrito();
+  const boton = $('#h-carrito');
+  boton.classList.remove('salto');
+  void boton.offsetWidth;
+  boton.classList.add('salto');
+  toast('Agregado: ' + p.nombre, 'ok', 1800);
+}
+
+function cambiar(id, delta) {
+  const item = App.carrito.find(x => x.id === id);
+  if (!item) return;
+  guardarHistorial();
+  item.cantidad += delta;
+  if (item.cantidad <= 0) App.carrito = App.carrito.filter(x => x.id !== id);
+  pintarCarrito();
+}
+
+function quitar(id) {
+  guardarHistorial();
+  App.carrito = App.carrito.filter(x => x.id !== id);
+  pintarCarrito();
+}
+
+function vaciar() {
+  if (!App.carrito.length) return;
+  guardarHistorial();
+  App.carrito = [];
+  pintarCarrito();
+}
+
+function deshacer() {
+  if (!App.historial.length) return;
+  App.carrito = JSON.parse(App.historial.pop());
+  pintarCarrito();
+}
+
+function pintarCarrito() {
+  const lista = $('#carrito-lista');
+  if (!App.carrito.length) {
+    lista.innerHTML = '<p class="vacio">No has agregado productos a tu pedido aún.</p>';
+  } else {
+    lista.innerHTML = App.carrito.map(i =>
+      '<div class="linea"><b>' + esc(i.nombre) + '</b><small>' + bs(i.precio) + ' c/u</small>' +
+      '<button class="quitar" data-quitar="' + i.id + '">✕</button>' +
+      '<div class="cant"><div><button data-menos="' + i.id + '">−</button><span>' + i.cantidad + '</span><button data-mas="' + i.id + '">+</button></div>' +
+      '<strong>' + bs(i.precio * i.cantidad) + '</strong></div></div>').join('');
+  }
+  $('#carrito-total').textContent = bs(subtotal());
+  $('#contador').textContent = App.carrito.reduce((a, i) => a + i.cantidad, 0);
+  $('#c-deshacer').disabled = !App.historial.length;
+  $('#c-vaciar').disabled = !App.carrito.length;
+  $('#c-confirmar').disabled = !App.carrito.length;
+  if (App.promo) pintarPromo();
+}
+
+function abrirCarrito(abrir) {
+  $('#carrito').classList.toggle('abierto', abrir);
+  $('#velo').classList.toggle('visible', abrir);
+}
+
+function pintarCabecera() {
+  const c = App.cliente;
+  $('#saludo').textContent = c ? '👤 Hola, ' + c.nombre : '';
+  $('#h-ingresar').textContent = c ? 'Cerrar sesión' : 'Ingresar';
+  $('#h-pedidos').classList.toggle('oculto', !c);
+  $('#pill').textContent = c ? '🔥 ¡HOLA, ' + c.nombre.toUpperCase() + '! FELIZ NAVIDAD' : '🔥 ¡FELIZ NAVIDAD EN DORY POLLO!';
+}
+
+function entrar(cliente) {
+  App.cliente = cliente;
+  pintarCabecera();
+  revisarAvisos();
+}
+
+function salir() {
+  App.cliente = null;
+  App.avisados.clear();
+  pintarCabecera();
+  toast('Sesión cerrada');
+}
+
+function confirmarPedido() {
+  if (!App.carrito.length) {
+    toast('Agrega al menos un producto a tu pedido.', 'error');
+    return;
+  }
+  abrirCarrito(false);
+  if (!App.cliente) mostrarAuth(mostrarPago);
+  else mostrarPago();
+}
+
+function mostrarAuth(continuar) {
+  const m = abrirModal('Ingresa para confirmar tu pedido',
+    '<div class="tabs"><button class="tab activa" data-tab="ingreso">Ingresar</button><button class="tab" data-tab="registro">Registrarme</button></div>' +
+    '<form id="f-ingreso" class="form"><label>NIT / CI<input id="in-nit" inputmode="numeric" maxlength="9" autocomplete="off" required></label>' +
+    '<button class="btn naranja grande" type="submit">Ingresar →</button></form>' +
+    '<form id="f-registro" class="form oculto"><label>Nombre<input id="rg-nombre" maxlength="60" required></label>' +
+    '<label>Apellido<input id="rg-apellido" maxlength="60" required></label>' +
+    '<label>Teléfono / Celular<input id="rg-tel" inputmode="numeric" maxlength="9" required></label>' +
+    '<label>NIT / CI<input id="rg-nit" inputmode="numeric" maxlength="9" required></label>' +
+    '<button class="btn naranja grande" type="submit">Crear mi cuenta</button></form>' +
+    '<p class="msg" id="auth-msg"></p>');
+
+  const msg = $('#auth-msg', m);
+  ['#in-nit', '#rg-tel', '#rg-nit'].forEach(s => soloDigitos($(s, m)));
+
+  function pestana(nombre) {
+    $$('.tab', m).forEach(t => t.classList.toggle('activa', t.dataset.tab === nombre));
+    $('#f-ingreso', m).classList.toggle('oculto', nombre !== 'ingreso');
+    $('#f-registro', m).classList.toggle('oculto', nombre !== 'registro');
+    msg.textContent = '';
+  }
+
+  $$('.tab', m).forEach(t => t.addEventListener('click', () => pestana(t.dataset.tab)));
+
+  $('#f-ingreso', m).addEventListener('submit', async e => {
+    e.preventDefault();
+    const nit = $('#in-nit', m).value.trim();
+    if (nit.length < 5) {
+      msg.textContent = 'Escribe un NIT o CI válido (5 a 9 dígitos).';
+      return;
+    }
+    try {
+      const c = await Datos.loginCliente(nit);
+      if (!c) {
+        pestana('registro');
+        $('#rg-nit', m).value = nit;
+        msg.textContent = 'No encontramos ese NIT. Completa tus datos para registrarte.';
+        return;
+      }
+      cerrarModal();
+      entrar(c);
+      toast('¡Bienvenido, ' + c.nombre + '!', 'ok');
+      if (continuar) continuar();
+    } catch (err) {
+      msg.textContent = err.message;
+    }
+  });
+
+  $('#f-registro', m).addEventListener('submit', async e => {
+    e.preventDefault();
+    const datos = {
+      nombre: $('#rg-nombre', m).value.trim(),
+      apellido: $('#rg-apellido', m).value.trim(),
+      telefono: $('#rg-tel', m).value.trim(),
+      nit: $('#rg-nit', m).value.trim()
+    };
+    if (datos.nombre.length < 2 || datos.apellido.length < 2) {
+      msg.textContent = 'Escribe tu nombre y tu apellido.';
+      return;
+    }
+    if (datos.telefono.length < 7) {
+      msg.textContent = 'Escribe un teléfono válido (7 a 9 dígitos).';
+      return;
+    }
+    if (datos.nit.length < 5) {
+      msg.textContent = 'Escribe un NIT o CI válido (5 a 9 dígitos).';
+      return;
+    }
+    try {
+      const c = await Datos.registrarCliente(datos);
+      cerrarModal();
+      entrar(c);
+      toast('¡Cuenta creada! Bienvenido, ' + c.nombre, 'ok');
+      if (continuar) continuar();
+    } catch (err) {
+      msg.textContent = err.message;
+    }
+  });
+
+  $('#in-nit', m).focus();
+}
+
+function semilla(n) {
+  let a = n >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function dibujarQr(canvas, valor) {
+  const ctx = canvas.getContext('2d');
+  const n = 25;
+  const celda = Math.floor(canvas.width / n);
+  const margen = Math.floor((canvas.width - celda * n) / 2);
+  const azar = semilla(valor);
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#000';
+  for (let f = 0; f < n; f++) {
+    for (let c = 0; c < n; c++) {
+      const esquina = (f < 7 && c < 7) || (f < 7 && c >= n - 7) || (f >= n - 7 && c < 7);
+      let pintar;
+      if (esquina) {
+        const lf = f < 7 ? f : f - (n - 7);
+        const lc = c < 7 ? c : c - (n - 7);
+        pintar = lf === 0 || lf === 6 || lc === 0 || lc === 6 || (lf >= 2 && lf <= 4 && lc >= 2 && lc <= 4);
+      } else {
+        pintar = azar() < 0.5;
+      }
+      if (pintar) ctx.fillRect(margen + c * celda, margen + f * celda, celda, celda);
+    }
+  }
+}
+
+function mostrarPago() {
+  const sub = subtotal();
+  const desc = Reglas.descuento(sub, App.promo, new Date());
+  const total = Math.max(0, sub - desc);
+  let metodo = 'QR';
+  const textoPromo = desc > 0 ? '✅ ' + Reglas.describir(App.promo) + ' ¡Aplicada a tu pedido!' : (App.promo.activa ? '🏷 ' + Reglas.describir(App.promo) : '');
+
+  const m = abrirModal('Pagar tu pedido',
+    '<p class="sub">Pago en línea (simulación para la demostración)</p>' +
+    '<div class="resumen">' + App.carrito.map(i => '<div><span>' + i.cantidad + ' × ' + esc(i.nombre) + '</span><b>' + bs(i.precio * i.cantidad) + '</b></div>').join('') + '</div>' +
+    '<div class="metodos"><button class="metodo activo" data-metodo="QR">📱 QR</button><button class="metodo" data-metodo="Tarjeta">💳 Tarjeta</button></div>' +
+    '<div class="panel-metodo" id="p-qr"><canvas id="qr" width="150" height="150"></canvas>' +
+    '<p>Escanea el código con la app de tu banco para pagar <b>' + bs(total) + '</b>.<br><small>QR de demostración: no genera un cobro real.</small></p></div>' +
+    '<div class="panel-metodo form oculto" id="p-tarjeta"><label>Número de tarjeta<input id="t-num" inputmode="numeric" maxlength="16" autocomplete="off"></label>' +
+    '<div class="fila2"><label>Vencimiento (MM/AA)<input id="t-ven" maxlength="5" placeholder="MM/AA" autocomplete="off"></label>' +
+    '<label>CVV<input id="t-cvv" type="password" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>' +
+    '<small>Los datos de la tarjeta no se guardan.</small></div>' +
+    '<p class="promo' + (desc > 0 ? ' aplicada' : '') + '">' + textoPromo + '</p>' +
+    '<div class="total-linea"><span>Subtotal: ' + bs(sub) + '</span><span>Descuento: ' + (desc > 0 ? '-' : '') + bs(desc) + '</span></div>' +
+    '<div class="total">' + bs(total) + '</div>' +
+    '<button class="btn naranja grande ancho" id="b-pagar">✅ Pagar y confirmar pedido</button>' +
+    '<p class="msg" id="pago-msg"></p>');
+
+  dibujarQr($('#qr', m), Math.round(sub * 100) + 7);
+  soloDigitos($('#t-num', m));
+  soloDigitos($('#t-cvv', m));
+  const msg = $('#pago-msg', m);
+
+  $$('.metodo', m).forEach(b => b.addEventListener('click', () => {
+    metodo = b.dataset.metodo;
+    $$('.metodo', m).forEach(x => x.classList.toggle('activo', x === b));
+    $('#p-qr', m).classList.toggle('oculto', metodo !== 'QR');
+    $('#p-tarjeta', m).classList.toggle('oculto', metodo !== 'Tarjeta');
+    msg.textContent = '';
+  }));
+
+  $('#b-pagar', m).addEventListener('click', async () => {
+    if (metodo === 'Tarjeta') {
+      if ($('#t-num', m).value.length !== 16) { msg.textContent = 'El número de tarjeta debe tener 16 dígitos.'; return; }
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test($('#t-ven', m).value)) { msg.textContent = 'Escribe el vencimiento con el formato MM/AA.'; return; }
+      if ($('#t-cvv', m).value.length !== 3) { msg.textContent = 'El CVV debe tener 3 dígitos.'; return; }
+    }
+    const boton = $('#b-pagar', m);
+    boton.disabled = true;
+    boton.textContent = 'Procesando pago...';
+    msg.textContent = '';
+    try {
+      await dormir(900);
+      const pedido = await Datos.crearPedido({
+        idCliente: App.cliente.id,
+        items: App.carrito.map(i => ({ idProducto: i.id, cantidad: i.cantidad })),
+        metodo,
+        propina: 0
+      });
+      App.carrito = [];
+      App.historial = [];
+      pintarCarrito();
+      mostrarConfirmado(pedido);
+    } catch (err) {
+      boton.disabled = false;
+      boton.textContent = '✅ Pagar y confirmar pedido';
+      msg.textContent = err.message;
+    }
+  });
+}
+
+function mostrarConfirmado(pedido) {
+  const maximo = new Date(new Date(pedido.fecha).getTime() + 45 * 60000).toISOString();
+  const m = abrirModal('✅ ¡Pedido registrado!',
+    '<p class="sub">Pedido N° ' + pedido.id + ' • Pago recibido</p>' +
+    '<div class="tiempo"><small>TIEMPO ESTIMADO</small><b>30 a 45 minutos</b><span>Listo como máximo a las ' + hora(maximo) + '</span></div>' +
+    '<p>Te avisaremos en esta página apenas tu pedido esté listo para que pases a recogerlo en la sucursal. Tu comprobante estará disponible en "Mis pedidos" cuando esté listo.</p>' +
+    '<p style="margin-top:12px"><b>Total pagado: ' + bs(pedido.pago.total) + '</b></p>' +
+    '<div class="dos-botones"><button class="btn amarillo" id="o-pedidos">Ver mis pedidos</button><button class="btn naranja" id="o-ok">Aceptar</button></div>');
+  $('#o-ok', m).addEventListener('click', cerrarModal);
+  $('#o-pedidos', m).addEventListener('click', mostrarMisPedidos);
+}
+
+function claseEstado(estado) {
+  return 'est-' + estado.replace(/ /g, '-');
+}
+
+async function mostrarMisPedidos() {
+  if (!App.cliente) {
+    mostrarAuth(mostrarMisPedidos);
+    return;
+  }
+  const m = abrirModal('Mis pedidos', '<p class="sub" id="mp-sub">Cargando...</p><div class="tabla-caja"><table><thead><tr><th>N°</th><th>Fecha</th><th>Estado</th><th>Listo aprox.</th><th>Total</th><th></th></tr></thead><tbody id="mp-cuerpo"></tbody></table></div>', 'ancho');
+  let lista = [];
+
+  async function cargar() {
+    try {
+      lista = await Datos.pedidosCliente(App.cliente.id);
+    } catch (err) {
+      $('#mp-sub', m).textContent = err.message;
+      return;
+    }
+    $('#mp-sub', m).textContent = lista.length ? lista.length + ' pedido(s). Se actualiza solo cada 15 segundos.' : 'Aún no tienes pedidos. ¡Anímate a pedir!';
+    $('#mp-cuerpo', m).innerHTML = lista.map(p =>
+      '<tr class="' + claseEstado(p.estado) + '"><td>' + p.id + '</td><td>' + fechaCorta(p.fecha) + '</td><td><b>' + esc(p.estado) + '</b></td>' +
+      '<td>' + (Estados.bloqueado(p) ? '-' : hora(p.horaEstimada)) + '</td><td>' + bs(p.pago ? p.pago.total : 0) + '</td>' +
+      '<td><button class="btn naranja" data-comp="' + p.id + '"' + (Estados.comprobante(p) ? '' : ' disabled title="Disponible cuando tu pedido esté listo"') + '>Comprobante</button></td></tr>').join('');
+    revisarListos(lista);
+  }
+
+  $('#mp-cuerpo', m).addEventListener('click', e => {
+    const b = e.target.closest('[data-comp]');
+    if (!b) return;
+    const p = lista.find(x => x.id === Number(b.dataset.comp));
+    if (p) mostrarComprobante(p);
+  });
+
+  await cargar();
+  const reloj = setInterval(cargar, 15000);
+  App.alCerrar = () => clearInterval(reloj);
+}
+
+function lineaComprobante(etiqueta, valor) {
+  const v = Number(valor).toFixed(2) + ' Bs';
+  return etiqueta.padEnd(28) + v.padStart(10);
+}
+
+function textoComprobante(p) {
+  const raya = '-'.repeat(38);
+  const filas = [
+    '      RESTAURANTE DORY POLLO',
+    '  Av. Heroínas y Calle España',
+    '        Cochabamba - Bolivia',
+    raya,
+    'Pedido N° : ' + p.id,
+    'Fecha     : ' + fechaCorta(p.fecha),
+    'Cliente   : ' + p.cliente.nombre + ' ' + p.cliente.apellido,
+    'NIT / CI  : ' + p.cliente.nit,
+    raya
+  ];
+  p.items.forEach(i => {
+    let nombre = i.nombre.length > 22 ? i.nombre.slice(0, 22) : i.nombre;
+    filas.push((i.cantidad + 'x').padEnd(4) + nombre.padEnd(23) + (Number(i.cantidad * i.precio).toFixed(2) + ' Bs').padStart(11));
+  });
+  filas.push(raya);
+  if (p.pago) {
+    filas.push(lineaComprobante('Subtotal', p.pago.monto));
+    filas.push(lineaComprobante('Descuento', -p.pago.descuento));
+    filas.push(lineaComprobante('Propina', p.pago.propina));
+    filas.push(raya);
+    filas.push(lineaComprobante('TOTAL', p.pago.total));
+    filas.push(raya);
+    filas.push('Método de pago: ' + p.pago.metodo);
+  }
+  filas.push('Pago: confirmado');
+  filas.push('Estado: ' + p.estado);
+  filas.push('');
+  filas.push('  ¡Gracias por elegir Dory Pollo!');
+  return filas.join('\n');
+}
+
+function mostrarComprobante(p) {
+  const texto = textoComprobante(p);
+  const m = abrirModal('✅ Comprobante del pedido', '<div class="pre">' + esc(texto) + '</div><div class="dos-botones"><button class="btn amarillo" id="cp-bajar">Descargar .txt</button><button class="btn naranja" id="cp-ok">Listo</button></div>');
+  $('#cp-ok', m).addEventListener('click', () => (App.cliente || App.empleado) ? (App.empleado ? mostrarPanelPersonal() : mostrarMisPedidos()) : cerrarModal());
+  $('#cp-bajar', m).addEventListener('click', () => {
+    const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Comprobante_Pedido_' + p.id + '.txt';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+}
+
+function revisarListos(lista) {
+  lista.forEach(p => {
+    if (p.estado === 'Listo' && !App.avisados.has(p.id)) {
+      App.avisados.add(p.id);
+      toast('🎉 ¡Tu pedido N° ' + p.id + ' ya está listo! Puedes pasar a recogerlo en la sucursal.', 'ok', 9000);
+    }
+  });
+}
+
+async function revisarAvisos() {
+  if (!App.cliente || App.empleado) return;
+  try {
+    revisarListos(await Datos.pedidosCliente(App.cliente.id));
+  } catch (e) {
+  }
+}
+
+function mostrarPersonal() {
+  const m = abrirModal('Acceso del personal',
+    '<p class="sub">Ingresa tu nombre y apellido de empleado.</p>' +
+    '<form id="f-personal" class="form"><label>Nombre<input id="pe-nombre" required></label><label>Apellido<input id="pe-apellido" required></label>' +
+    '<button class="btn naranja grande" type="submit">Ingresar</button></form><p class="msg" id="pe-msg"></p>');
+  $('#f-personal', m).addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#pe-msg', m);
+    try {
+      const emp = await Datos.loginEmpleado($('#pe-nombre', m).value, $('#pe-apellido', m).value);
+      if (!emp) {
+        msg.textContent = 'No encontramos a ese empleado.';
+        return;
+      }
+      const rol = String(emp.rol).toLowerCase();
+      if (!['mesero', 'cocinero', 'admin', 'administrador'].includes(rol)) {
+        msg.textContent = 'Tu rol es "' + emp.rol + '". El acceso es para meseros, cocineros y administradores.';
+        return;
+      }
+      App.empleado = emp;
+      mostrarPanelPersonal();
+    } catch (err) {
+      msg.textContent = err.message;
+    }
+  });
+  $('#pe-nombre', m).focus();
+}
+
+function rolEmpleado() {
+  const r = String(App.empleado.rol).toLowerCase();
+  if (r === 'cocinero') return 'cocinero';
+  if (r === 'mesero') return 'mesero';
+  return 'admin';
+}
+
+function mostrarPanelPersonal(pestanaInicial) {
+  const rol = rolEmpleado();
+  const esAdmin = rol === 'admin';
+  const titulo = rol === 'cocinero' ? 'Pedidos en cocina' : 'Gestión de pedidos';
+  const m = abrirModal('👨‍🍳 ' + titulo + ' — ' + esc(App.empleado.nombre),
+    '<div class="tabs"><button class="tab activa" data-tab="pedidos">Pedidos</button>' +
+    (esAdmin ? '<button class="tab" data-tab="productos">Productos</button><button class="tab" data-tab="promo">Promoción</button>' : '') +
+    '<button class="tab" data-tab="salir" style="flex:0 0 auto">Cerrar sesión</button></div><div id="pp-contenido"></div>', 'ancho');
+  const cont = $('#pp-contenido', m);
+  let reloj = null;
+
+  function detener() {
+    if (reloj) clearInterval(reloj);
+    reloj = null;
+  }
+  App.alCerrar = detener;
+
+  $$('.tab', m).forEach(t => t.addEventListener('click', () => {
+    if (t.dataset.tab === 'salir') {
+      detener();
+      App.alCerrar = null;
+      App.empleado = null;
+      cerrarModal();
+      toast('Sesión de personal cerrada');
+      return;
+    }
+    $$('.tab', m).forEach(x => x.classList.toggle('activa', x === t));
+    detener();
+    if (t.dataset.tab === 'pedidos') vistaPedidos();
+    if (t.dataset.tab === 'productos') vistaProductos();
+    if (t.dataset.tab === 'promo') vistaPromo();
+  }));
+
+  async function vistaPedidos() {
+    cont.innerHTML =
+      '<div class="panel-personal"><div><div class="filtro"><b>MOSTRAR:</b><select id="pp-filtro"><option>Activos</option>' + Estados.lista.map(e => '<option>' + e + '</option>').join('') + '<option>Todos</option></select><span class="sub" id="pp-resumen" style="margin:0"></span></div>' +
+      '<div class="tabla-caja"><table><thead><tr><th>N°</th><th>Cliente</th><th>Hora</th><th>Productos</th><th>Pago</th><th>Estado</th><th>Listo aprox.</th></tr></thead><tbody id="pp-cuerpo"></tbody></table></div></div>' +
+      '<div class="lateral"><h3 id="pp-titulo">Selecciona un pedido</h3><div class="det" id="pp-detalle"></div>' +
+      '<label class="sub" style="margin:0">ESTADO</label><select id="pp-estado" disabled></select>' +
+      '<button class="btn naranja" id="pp-guardar" disabled>Guardar estado</button>' +
+      '<label class="sub" style="margin:0">TIEMPO ESTIMADO: <b id="pp-hora"></b></label>' +
+      '<div class="tiempos">' + [['Ahora', 0], ['5 min', 5], ['10 min', 10], ['15 min', 15], ['30 min', 30], ['45 min', 45]].map(t => '<button class="btn claro" data-min="' + t[1] + '" disabled>' + t[0] + '</button>').join('') + '</div>' +
+      '<button class="btn oscuro" id="pp-comp" disabled>Ver comprobante</button><p class="bloqueo" id="pp-bloqueo"></p></div></div>';
+
+    const estados = rol === 'cocinero' ? Estados.lista.slice(0, 3) : Estados.lista;
+    $('#pp-estado', cont).innerHTML = estados.map(e => '<option>' + e + '</option>').join('');
+    let lista = [];
+    let seleccionado = 0;
+
+    function actual() {
+      return lista.find(p => p.id === seleccionado) || null;
+    }
+
+    function lateral() {
+      const p = actual();
+      const hay = !!p;
+      const bloqueado = hay && Estados.bloqueado(p);
+      $('#pp-estado', cont).disabled = !hay || bloqueado;
+      $('#pp-guardar', cont).disabled = !hay || bloqueado;
+      $$('[data-min]', cont).forEach(b => b.disabled = !hay || bloqueado);
+      $('#pp-comp', cont).disabled = !hay;
+      if (!hay) {
+        $('#pp-titulo', cont).textContent = 'Selecciona un pedido';
+        $('#pp-detalle', cont).textContent = '';
+        $('#pp-hora', cont).textContent = '';
+        $('#pp-bloqueo', cont).textContent = '';
+        return;
+      }
+      $('#pp-titulo', cont).textContent = 'Pedido N° ' + p.id;
+      $('#pp-detalle', cont).textContent = 'Cliente: ' + p.cliente.nombre + ' ' + p.cliente.apellido + '\n' + p.items.map(i => i.cantidad + ' × ' + i.nombre).join('\n') + (p.pago ? '\nPago: ' + p.pago.metodo + ' • ' + bs(p.pago.total) : '');
+      const i = estados.indexOf(p.estado);
+      if (i >= 0) $('#pp-estado', cont).selectedIndex = i;
+      $('#pp-hora', cont).textContent = bloqueado ? 'Entregado' : hora(p.horaEstimada);
+      $('#pp-bloqueo', cont).textContent = bloqueado ? 'Pedido entregado: ya no se puede modificar.' : '';
+    }
+
+    function tabla() {
+      const filtro = $('#pp-filtro', cont).value;
+      let vista = lista;
+      if (filtro === 'Activos') vista = lista.filter(p => !Estados.bloqueado(p)).sort((a, b) => a.id - b.id);
+      else if (filtro !== 'Todos') vista = lista.filter(p => p.estado === filtro);
+      $('#pp-cuerpo', cont).innerHTML = vista.map(p =>
+        '<tr data-id="' + p.id + '" class="' + claseEstado(p.estado) + (p.id === seleccionado ? ' sel' : '') + '" style="cursor:pointer"><td>' + p.id + '</td><td>' + esc(p.cliente.nombre + ' ' + p.cliente.apellido) + '</td><td>' + hora(p.fecha) + '</td>' +
+        '<td>' + esc(p.items.map(i => i.cantidad + '× ' + i.nombre).join(', ')) + '</td><td>' + (p.pago ? esc(p.pago.metodo) + ' • ' + bs(p.pago.total) : '-') + '</td><td><b>' + esc(p.estado) + '</b></td><td>' + (Estados.bloqueado(p) ? '-' : hora(p.horaEstimada)) + '</td></tr>').join('');
+      const activos = lista.filter(p => !Estados.bloqueado(p)).length;
+      $('#pp-resumen', cont).textContent = activos + ' activos • ' + lista.length + ' en total • se actualiza solo';
+    }
+
+    async function cargar() {
+      try {
+        lista = await Datos.pedidos();
+      } catch (err) {
+        toast(err.message, 'error');
+        detener();
+        return;
+      }
+      tabla();
+      lateral();
+    }
+
+    $('#pp-filtro', cont).addEventListener('change', tabla);
+    $('#pp-cuerpo', cont).addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-id]');
+      if (!tr) return;
+      seleccionado = Number(tr.dataset.id);
+      tabla();
+      lateral();
+    });
+    $('#pp-guardar', cont).addEventListener('click', async () => {
+      const p = actual();
+      if (!p) return;
+      try {
+        await Datos.cambiarEstado(p.id, $('#pp-estado', cont).value);
+        toast('Estado actualizado', 'ok', 1800);
+        await cargar();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+    $$('[data-min]', cont).forEach(b => b.addEventListener('click', async () => {
+      const p = actual();
+      if (!p) return;
+      try {
+        await Datos.cambiarTiempo(p.id, Number(b.dataset.min));
+        toast('Tiempo actualizado', 'ok', 1800);
+        await cargar();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }));
+    $('#pp-comp', cont).addEventListener('click', () => {
+      const p = actual();
+      if (p) {
+        detener();
+        mostrarComprobante(p);
+      }
+    });
+
+    await cargar();
+    reloj = setInterval(cargar, 15000);
+  }
+
+  async function vistaProductos() {
+    let productos = [];
+    try {
+      productos = await Datos.productos();
+    } catch (err) {
+      toast(err.message, 'error');
+      return;
+    }
+    cont.innerHTML =
+      '<p class="sub">Cambia nombre, precio o disponibilidad y pulsa Guardar. Abajo puedes agregar un producto nuevo.</p><div class="tabla-caja"><table class="admin-tabla"><thead><tr><th>N°</th><th>Producto</th><th>Precio (Bs)</th><th>Disponible</th><th></th></tr></thead><tbody>' +
+      productos.map(p => '<tr data-id="' + p.id + '"><td>' + p.id + '</td><td><input type="text" value="' + esc(p.nombre) + '"></td><td><input type="number" step="0.01" min="0" value="' + Number(p.precio).toFixed(2) + '"></td><td><input type="checkbox"' + (p.disponible ? ' checked' : '') + '></td><td><button class="btn naranja" data-guardar="' + p.id + '">Guardar</button></td></tr>').join('') +
+      '<tr data-id="0"><td>+</td><td><input type="text" placeholder="Nuevo producto"></td><td><input type="number" step="0.01" min="0" placeholder="0.00"></td><td><input type="checkbox" checked></td><td><button class="btn amarillo" data-guardar="0">Agregar</button></td></tr></tbody></table></div>';
+    $$('[data-guardar]', cont).forEach(b => b.addEventListener('click', async () => {
+      const tr = b.closest('tr');
+      const entradas = $$('input', tr);
+      try {
+        await Datos.guardarProducto({ id: Number(tr.dataset.id), nombre: entradas[0].value, precio: entradas[1].value, disponible: entradas[2].checked });
+        toast('Producto guardado', 'ok', 1800);
+        await cargarCatalogo();
+        vistaProductos();
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    }));
+  }
+
+  async function vistaPromo() {
+    let promo;
+    try {
+      promo = await Datos.promo();
+    } catch (err) {
+      toast(err.message, 'error');
+      return;
+    }
+    const dias = ['Todos los días', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+    const indice = Number(promo.dia) < 0 ? 0 : (Number(promo.dia) === 0 ? 7 : Number(promo.dia));
+    cont.innerHTML =
+      '<form id="f-promo" class="form" style="max-width:460px"><p class="sub">Se aplica sola al pagar. Los clientes no pueden cambiarla.</p>' +
+      '<label style="display:flex;align-items:center;gap:10px;font-size:15px;text-transform:none"><input type="checkbox" id="pr-activa" style="width:20px;height:20px"' + (promo.activa ? ' checked' : '') + '> Promoción activa</label>' +
+      '<label>Día de la semana<select id="pr-dia">' + dias.map((d, i) => '<option value="' + i + '"' + (i === indice ? ' selected' : '') + '>' + d + '</option>').join('') + '</select></label>' +
+      '<label>Compra desde (Bs)<input id="pr-min" type="number" step="0.01" min="0" value="' + Number(promo.minimo).toFixed(2) + '"></label>' +
+      '<label>Descuento (Bs)<input id="pr-desc" type="number" step="0.01" min="0" value="' + Number(promo.descuento).toFixed(2) + '"></label>' +
+      '<div class="promo-banner" id="pr-ejemplo" style="margin:0"></div><button class="btn naranja grande" type="submit">Guardar promoción</button></form>';
+
+    function leer() {
+      const i = Number($('#pr-dia', cont).value);
+      return { activa: $('#pr-activa', cont).checked, dia: i === 0 ? -1 : (i === 7 ? 0 : i), minimo: Number($('#pr-min', cont).value) || 0, descuento: Number($('#pr-desc', cont).value) || 0 };
+    }
+    function ejemplo() {
+      $('#pr-ejemplo', cont).textContent = '🎁 ' + Reglas.describir(leer());
+    }
+    ['#pr-activa', '#pr-dia', '#pr-min', '#pr-desc'].forEach(s => $(s, cont).addEventListener('input', ejemplo));
+    ejemplo();
+    $('#f-promo', cont).addEventListener('submit', async e => {
+      e.preventDefault();
+      const p = leer();
+      if (p.activa && p.descuento <= 0) {
+        toast('Escribe un descuento mayor a 0.', 'error');
+        return;
+      }
+      try {
+        await Datos.guardarPromo(p);
+        await cargarCatalogo();
+        toast('Promoción guardada', 'ok');
+      } catch (err) {
+        toast(err.message, 'error');
+      }
+    });
+  }
+
+  if (pestanaInicial === 'productos' && esAdmin) vistaProductos();
+  else vistaPedidos();
+}
+
+function enlazar() {
+  $('#menu-grid').addEventListener('click', e => {
+    const b = e.target.closest('[data-agregar]');
+    if (b) agregar(Number(b.dataset.agregar));
+  });
+  $('#carrito-lista').addEventListener('click', e => {
+    const mas = e.target.closest('[data-mas]');
+    const menos = e.target.closest('[data-menos]');
+    const q = e.target.closest('[data-quitar]');
+    if (mas) cambiar(Number(mas.dataset.mas), 1);
+    if (menos) cambiar(Number(menos.dataset.menos), -1);
+    if (q) quitar(Number(q.dataset.quitar));
+  });
+  const irMenu = () => $('#menu').scrollIntoView({ behavior: 'smooth' });
+  $('#h-ver-menu').addEventListener('click', irMenu);
+  $('#hero-menu').addEventListener('click', irMenu);
+  $('#v-menu').addEventListener('click', irMenu);
+  $('#hero-conocenos').addEventListener('click', () => $('#nosotros').scrollIntoView({ behavior: 'smooth' }));
+  $('#h-carrito').addEventListener('click', () => abrirCarrito(true));
+  $('#carrito-cerrar').addEventListener('click', () => abrirCarrito(false));
+  $('#velo').addEventListener('click', () => abrirCarrito(false));
+  $('#c-deshacer').addEventListener('click', deshacer);
+  $('#c-vaciar').addEventListener('click', vaciar);
+  $('#c-confirmar').addEventListener('click', confirmarPedido);
+  $('#h-ingresar').addEventListener('click', () => (App.cliente ? salir() : mostrarAuth(null)));
+  $('#h-pedidos').addEventListener('click', mostrarMisPedidos);
+  $('#h-personal').addEventListener('click', () => (App.empleado ? mostrarPanelPersonal() : mostrarPersonal()));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      cerrarModal();
+      abrirCarrito(false);
+    }
+  });
+}
+
+async function iniciar() {
+  Navidad.iniciar();
+  await Datos.iniciar();
+  mostrarConexion();
+  try {
+    await cargarCatalogo();
+  } catch (err) {
+    toast('No se pudo cargar el menú: ' + err.message, 'error', 6000);
+  }
+  pintarCabecera();
+  pintarCarrito();
+  enlazar();
+  setInterval(revisarAvisos, 20000);
+}
+
+document.addEventListener('DOMContentLoaded', iniciar);
+
+</script>
+</body>
+</html>
